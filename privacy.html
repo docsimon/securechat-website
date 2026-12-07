@@ -35,7 +35,7 @@
 <body>
 <main>
 <h1>SecureChat Privacy Policy</h1>
-<p class="updated">Version 1.4 · Effective 1 December 2026</p>
+<p class="updated">Version 1.5 · Effective 7 December 2026</p>
 
 <p class="summary">
   In short: your messages are end-to-end encrypted, pass through our server only
@@ -58,6 +58,9 @@ here. For any question about this policy or your data, write to
   notes you give them, when they're usually around, how and when you added them and whether
   you have connected yet.</li>
   <li>Your messages, and your own name and the times you're usually around.</li>
+  <li>Messages you write while a contact isn't there: they wait on your phone,
+  encrypted like any message, at most five for each contact, and go when you're both
+  in the app. After a day without going, a message is marked as not delivered.</li>
   <li>Messages are encrypted on the phone with a key for each contact; the keys and
   your identity key are in the iPhone's Keychain, on this device only. The database
   is excluded from iCloud and device backups.</li>
@@ -102,6 +105,13 @@ notification previews in the iPhone's Settings.</li>
     <td>Gone when you disconnect; never written to disk or logs</td>
   </tr>
   <tr>
+    <td>While your app is connected and a message waits for a contact, in the
+      relay's memory only: the account numbers of the contacts it waits for</td>
+    <td>To tell your phone when that contact connects, so the message can go</td>
+    <td>Gone when the message goes or you disconnect; never written to disk or
+      logs</td>
+  </tr>
+  <tr>
     <td>Your IP address, in the server's memory only</td>
     <td>To limit how often one address can call the server (protection against
       abuse)</td>
@@ -141,7 +151,9 @@ roughly when people are chatting, though not who.</p>
 <ul>
   <li>Messages travel through the relay end-to-end encrypted, padded to one size, and
   only while both phones have SecureChat open. If your contact isn't there, the
-  message is not sent and nothing is queued on the server.</li>
+  message waits on your phone and nothing is queued on the server. Your phone asks
+  the relay to say when that contact connects; the relay says so only if they haven't
+  blocked or deleted you.</li>
   <li>To deliver them, the relay sees which two account numbers are talking, while
   they talk. It keeps this in memory only, for the length of the connection.</li>
   <li>When a message reaches your contact's phone, their phone sends back a small,
@@ -149,7 +161,8 @@ roughly when people are chatting, though not who.</p>
   contact's app learns the same about your phone. The relay can't read a receipt, but
   from its timing it can tell a receipt from a message someone typed.</li>
   <li>While SecureChat is open on your phone, your contacts can see that you're
-  available, and when you leave.</li>
+  available, and when you leave: up to 25 seconds after you switch to another app or
+  lock the phone.</li>
   <li>Contacts you have blocked or deleted, and anyone else, can't reach you or see
   whether you're online: to them you always look away.</li>
   <li>When you're usually around reaches only your contacts, end-to-end encrypted.

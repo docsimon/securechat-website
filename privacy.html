@@ -35,14 +35,15 @@
 <body>
 <main>
 <h1>SecureChat Privacy Policy</h1>
-<p class="updated">Version 1.7 · Effective 12 December 2026</p>
+<p class="updated">Version 1.8 · Effective 15 December 2026</p>
 
 <p class="summary">
   In short: your messages are end-to-end encrypted, pass through our server only
   while both phones are online, and are never stored there. The server keeps a
   random account number and what it needs to check the app is genuine, nothing that
-  names you. There are no ads, no analytics, no tracking and no push notifications:
-  the only notifications are reminders you can turn on, made on your phone.
+  names you. There are no ads, no analytics and no tracking. Notifications are off
+  unless you turn them on: reminders made on your phone, and, for contacts you
+  choose, a notification that says only "A contact sent you a message."
 </p>
 
 <h2>Who is responsible</h2>
@@ -69,6 +70,8 @@ phone schedules by itself at your times or at a contact's. They are made and sho
 by iOS on this phone; nothing about them goes to our server or through Apple's push
 service. A reminder shows the contact's name, also on the lock screen; you can hide
 notification previews in the iPhone's Settings.</li>
+<li>For each contact, whether they may notify you when they send you a message
+  (off by default; see "Messages and being online").</li>
 <li>Deleting a chat or a contact deletes its key first, so what's left can never be
   read again.</li>
 </ul>
@@ -112,6 +115,27 @@ notification previews in the iPhone's Settings.</li>
       logs</td>
   </tr>
   <tr>
+    <td>Only if you let contacts notify you (off by default): your phone's push
+      token from Apple, the day it was last sent, and one code for each contact you
+      allow. Each code is worked out by your phone and that contact's phone from their
+      keys; the server keeps only a hash of it, and from the stored hash alone it can't
+      tell which contact it stands for (see the next row for what a request
+      shows).</td>
+    <td>So that a contact you allow can have a notification sent to your phone while
+      you're not in the app</td>
+    <td>Until you turn it off, block or delete that contact, or delete your account;
+      or until your account is deleted after 12 months without connecting. When Apple
+      says a token no longer works, we delete it.</td>
+  </tr>
+  <tr>
+    <td>When you write to a contact who is away (whether or not they allow it), or a
+      contact writes to you, in the server's memory only: which account asked to
+      notify which, and the code sent</td>
+    <td>To send the notification, and to limit it to one every 30 minutes for each
+      contact</td>
+    <td>Never written to disk or logs; gone within about an hour</td>
+  </tr>
+  <tr>
     <td>Your IP address, in the server's memory only</td>
     <td>To limit how often one address can call the server (protection against
       abuse)</td>
@@ -120,7 +144,9 @@ notification previews in the iPhone's Settings.</li>
   <tr>
     <td>Daily totals: accounts registered, deleted and removed for not being used;
       encrypted pieces of data relayed (messages, receipts and the like, which the server can't tell apart); "not available" answers;
-      connections, and the most at once; requests refused, by reason</td>
+      connections, and the most at once; requests refused, by reason; notifications
+      asked for, sent, refused by the limit, and asked for someone who doesn't allow
+      it</td>
     <td>To see how the service is used and to spot abuse</td>
     <td>As long as the service runs. They are numbers per day only: no account
       numbers, addresses, contacts or content.</td>
@@ -132,7 +158,8 @@ notification previews in the iPhone's Settings.</li>
     <td>35 days</td>
   </tr>
   <tr>
-    <td>Encrypted backups of the account table and the daily totals</td>
+    <td>Encrypted backups of the account table, the push tokens and codes above, and
+      the daily totals</td>
     <td>To recover from a failure</td>
     <td>14 days</td>
   </tr>
@@ -165,12 +192,20 @@ roughly when people are chatting, though not who.</p>
   lock the phone.</li>
   <li>Contacts you have blocked or deleted, and anyone else, can't reach you or see
   whether you're online: to them you always look away.</li>
+  <li>When you write to a contact who is away, your phone asks our server to notify
+  them; your phone can't tell whether they allow it. If they don't, nothing is sent.
+  If they do, the server sends their phone, through Apple, a notification that says
+  only "A contact sent you a message.": no name and no text, also on their lock
+  screen. It goes at most once every 30 minutes from you to them,
+  and expires if it can't be delivered within 10 minutes. Your message still waits on
+  your phone and arrives only when you're both in the app. The app doesn't tell you
+  whether a contact allows it, and they can turn it off at any time.</li>
   <li>When you're usually around reaches only your contacts, end-to-end encrypted.
   Blocked contacts receive no messages and no times from you.</li>
 </ul>
 <p>What we can't prevent: whoever runs or takes over the server could watch, while
-it happens, which accounts are talking, how much and when, but could not read what
-they say.</p>
+it happens, which accounts are talking, how much and when, and which account asks
+to notify which, but could not read what they say.</p>
 
 <h2>Adding a contact</h2>
 <p>Contacts are added in person, over Bluetooth or with a QR code, or on a video call
@@ -216,7 +251,9 @@ decisions about you are made automatically.</p>
 <h2>Who else is involved</h2>
 <ul>
   <li><strong>Apple</strong>: App Attest confirms that the app is genuine, and Apple
-  distributes the app (TestFlight, App Store) under its own privacy policy.</li>
+  distributes the app (TestFlight, App Store) under its own privacy policy. If you let
+  contacts notify you, Apple's push service delivers those notifications: Apple learns
+  that a notification went to your phone and when, not who sent it or any message.</li>
   <li><strong>Infomaniak</strong> hosts the server in its own data centres in
   Switzerland, a country the European Union recognises as protecting personal data
   adequately.</li>
@@ -248,7 +285,8 @@ analytics, advertising, crash reporting or tracking.</p>
   <li>Deleting SecureChat from your phone without Delete Account removes your chats
   and contacts. Its keys in the iPhone's Keychain are cleared the next time SecureChat
   is installed, and a new install starts over with a new account. The old account
-  record stays on the server until it has been unused for 12 months.</li>
+  record, with any push token and codes, stays on the server until it has been unused
+  for 12 months.</li>
 </ul>
 
 <h2>Your rights</h2>

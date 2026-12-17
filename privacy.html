@@ -35,7 +35,8 @@
 <body>
 <main>
 <h1>SecureChat Privacy Policy</h1>
-<p class="updated">Version 1.8 · Effective 15 December 2026</p>
+<p class="updated">Version 1.9 · Effective 17 December 2026 · Describes SecureChat 0.32 and
+  later</p>
 
 <p class="summary">
   In short: your messages are end-to-end encrypted, pass through our server only
@@ -43,7 +44,8 @@
   random account number and what it needs to check the app is genuine, nothing that
   names you. There are no ads, no analytics and no tracking. Notifications are off
   unless you turn them on: reminders made on your phone, and, for contacts you
-  choose, a notification that says only "A contact sent you a message."
+  choose, a knock: a notification that they would like to chat. Your own phone puts
+  their name in it; our server and Apple don't get the name.
 </p>
 
 <h2>Who is responsible</h2>
@@ -59,9 +61,9 @@ here. For any question about this policy or your data, write to
   notes you give them, when they're usually around, how and when you added them and whether
   you have connected yet.</li>
   <li>Your messages, and your own name and the times you're usually around.</li>
-  <li>Messages you write while a contact isn't there: they wait on your phone,
-  encrypted like any message, at most five for each contact, and go when you're both
-  in the app. After a day without going, a message is marked as not delivered.</li>
+  <li>No message waits to be sent later, not even on your phone. One that can't go
+  stays in the chat, marked as not delivered, until you send it again while you're both
+  there.</li>
   <li>The text of each message is encrypted on the phone with a key for each contact; the keys and
   your identity key are in the iPhone's Keychain, on this device only. The database
   is excluded from iCloud and device backups.</li>
@@ -70,8 +72,13 @@ phone schedules by itself at your times or at a contact's. They are made and sho
 by iOS on this phone; nothing about them goes to our server or through Apple's push
 service. A reminder shows the contact's name, also on the lock screen; you can hide
 notification previews in the iPhone's Settings.</li>
-<li>For each contact, whether they may notify you when they send you a message
-  (off by default; see "Messages and being online").</li>
+<li>For each contact, whether they may knock (off by default; see "Knocking"). For
+  those who may, their name and a key that recognises their knock are also in the
+  iPhone's Keychain, where they can be read while the phone is locked, once it has been
+  unlocked after a restart: that is how their name gets into the notification. Who
+  knocked, and when, stays there until you open their chat.</li>
+<li>Whom you last knocked, and when, until you can knock again a few minutes later; it's
+  removed then, or the next time you open the app.</li>
 <li>Deleting a chat or a contact deletes its key first, so what's left can never be
   read again.</li>
 </ul>
@@ -108,30 +115,30 @@ notification previews in the iPhone's Settings.</li>
     <td>Gone when you disconnect; never written to disk or logs</td>
   </tr>
   <tr>
-    <td>While your app is connected and a message waits for a contact, in the
-      relay's memory only: the account numbers of the contacts it waits for</td>
-    <td>To tell your phone when that contact connects, so the message can go</td>
-    <td>Gone when the message goes or you disconnect; never written to disk or
-      logs</td>
+    <td>While you have the chat of a contact who isn't there open, in the relay's
+      memory only: that contact's account number</td>
+    <td>To tell your phone when that contact connects, so you can chat</td>
+    <td>Gone when they connect, you close the chat or you disconnect; never written to
+      disk or logs</td>
   </tr>
   <tr>
-    <td>Only if you let contacts notify you (off by default): your phone's push
+    <td>Only if you let contacts knock (off by default): your phone's push
       token from Apple, the day it was last sent, and one code for each contact you
       allow. Each code is worked out by your phone and that contact's phone from their
       keys; the server keeps only a hash of it, and from the stored hash alone it can't
       tell which contact it stands for (see the next row for what a request
       shows).</td>
-    <td>So that a contact you allow can have a notification sent to your phone while
-      you're not in the app</td>
+    <td>So that a contact you allow can knock: have a notification sent to your phone
+      while you're not in the app</td>
     <td>Until you turn it off, block or delete that contact, or delete your account;
       or until your account is deleted after 12 months without connecting. When Apple
       says a token no longer works, we delete it.</td>
   </tr>
   <tr>
-    <td>When you write to a contact who is away (whether or not they allow it), or a
-      contact writes to you, in the server's memory only: which account asked to
-      notify which, and the code sent</td>
-    <td>To send the notification, and to limit it to one every 30 minutes for each
+    <td>When you knock (whether or not your contact allows it), or a contact knocks,
+      in the server's memory only: which account knocked, which account it was for if
+      that contact allows it, and the code sent</td>
+    <td>To send the notification, and to limit it to one every few minutes for each
       contact</td>
     <td>Never written to disk or logs; gone within about an hour</td>
   </tr>
@@ -177,10 +184,10 @@ roughly when people are chatting, though not who.</p>
 <h2>Messages and being online</h2>
 <ul>
   <li>Messages travel through the relay end-to-end encrypted, padded to one size, and
-  only while both phones have SecureChat open. If your contact isn't there, the
-  message waits on your phone and nothing is queued on the server. Your phone asks
-  the relay to say when that contact connects; the relay says so only if they haven't
-  blocked or deleted you.</li>
+  only while both phones have SecureChat open. Nothing is queued, on the server or on
+  your phone. While you have the chat of a contact who isn't there open, your phone asks
+  the relay to say when they connect; the relay says so only if they haven't blocked or
+  deleted you.</li>
   <li>To deliver them, the relay sees which two account numbers are talking, while
   they talk. It keeps this in memory only, for the length of the connection.</li>
   <li>When a message reaches your contact's phone, their phone sends back a small,
@@ -192,20 +199,32 @@ roughly when people are chatting, though not who.</p>
   lock the phone.</li>
   <li>Contacts you have blocked or deleted, and anyone else, can't reach you or see
   whether you're online: to them you always look away.</li>
-  <li>When you write to a contact who is away, your phone asks our server to notify
-  them; your phone can't tell whether they allow it. If they don't, nothing is sent.
-  If they do, the server sends their phone, through Apple, a notification that says
-  only "A contact sent you a message.": no name and no text, also on their lock
-  screen. It goes at most once every 30 minutes from you to them,
-  and expires if it can't be delivered within 10 minutes. Your message still waits on
-  your phone and arrives only when you're both in the app. The app doesn't tell you
-  whether a contact allows it, and they can turn it off at any time.</li>
   <li>When you're usually around reaches only your contacts, end-to-end encrypted.
   Blocked contacts receive no messages and no times from you.</li>
 </ul>
 <p>What we can't prevent: whoever runs or takes over the server could watch, while
-it happens, which accounts are talking, how much and when, and which account asks
-to notify which, but could not read what they say.</p>
+it happens, which accounts are talking, how much and when, and which account knocks
+which, but could not read what they say. They could also send a false notification to
+the phone of someone who lets contacts knock.</p>
+
+<h2>Knocking</h2>
+<p>When a contact isn't there, you can knock: ask their phone to show that you'd like
+to chat. It is never sent by itself, only when you tap Knock, and only to contacts you
+let knock you.</p>
+<ul>
+  <li>If your contact doesn't let you knock, nothing is sent to them. The app doesn't
+  tell you whether they do, and you won't know whether a knock was seen.</li>
+  <li>If they do, the server sends their phone, through Apple, a notification that says
+  only "A contact would like to chat.", with the time and a sealed part that only your
+  two phones can open. When it can, their phone then shows the name they have for you
+  instead. No message is in it.</li>
+  <li>The name can show on the lock screen, depending on the iPhone's setting for
+  notification previews. iOS keeps the notification until it's cleared; SecureChat asks
+  iOS to remove it when the app is opened.</li>
+  <li>You can knock the same contact at most once every few minutes. A knock expires if
+  it can't be delivered within 10 minutes.</li>
+  <li>You can stop a contact from knocking at any time, in their info.</li>
+</ul>
 
 <h2>Adding a contact</h2>
 <p>Contacts are added in person, over Bluetooth or with a QR code, or on a video call
@@ -252,8 +271,8 @@ decisions about you are made automatically.</p>
 <ul>
   <li><strong>Apple</strong>: App Attest confirms that the app is genuine, and Apple
   distributes the app (TestFlight, App Store) under its own privacy policy. If you let
-  contacts notify you, Apple's push service delivers those notifications: Apple learns
-  that a notification went to your phone and when, not who sent it or any message.</li>
+  contacts knock, Apple's push service delivers those notifications: Apple learns
+  that a notification went to your phone and when, not who knocked.</li>
   <li><strong>Infomaniak</strong> hosts the server in its own data centres in
   Switzerland, a country the European Union recognises as protecting personal data
   adequately.</li>
@@ -283,8 +302,9 @@ analytics, advertising, crash reporting or tracking.</p>
   that still hold the record are deleted within 14 days.</li>
   <li>An account whose app hasn't connected for 12 months is deleted automatically.</li>
   <li>Deleting SecureChat from your phone without Delete Account removes your chats
-  and contacts. Its keys in the iPhone's Keychain are cleared the next time SecureChat
-  is installed, and a new install starts over with a new account. The old account
+  and contacts. Its keys in the iPhone's Keychain, with the names of the contacts who
+  may knock and who knocked, stay there until SecureChat is installed and opened again,
+  which clears them; Delete Account clears them at once. A new install starts over with a new account. The old account
   record, with any push token and codes, stays on the server until it has been unused
   for 12 months.</li>
 </ul>

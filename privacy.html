@@ -35,7 +35,7 @@
 <body>
 <main>
 <h1>SecureChat Privacy Policy</h1>
-<p class="updated">Version 1.10 · Effective 19 December 2026 · Describes SecureChat 0.33 and
+<p class="updated">Version 1.11 · Effective 21 December 2026 · Describes SecureChat 0.33 and
   later</p>
 
 <p class="summary">
@@ -98,7 +98,8 @@ notification previews in the iPhone's Settings.</li>
   <tr>
     <td>Your public identity key, during registration</td>
     <td>To complete registration</td>
-    <td>At most 15 minutes</td>
+    <td>At most 15 minutes; if a request fails, also in the log of failed requests
+      below</td>
   </tr>
   <tr>
     <td>A session token linked to your account number</td>
@@ -143,10 +144,19 @@ notification previews in the iPhone's Settings.</li>
     <td>Never written to disk or logs; gone within about an hour</td>
   </tr>
   <tr>
-    <td>Your IP address, in the server's memory only</td>
+    <td>Your IP address, in the server's memory</td>
     <td>To limit how often one address can call the server (protection against
       abuse)</td>
-    <td>Never written to disk; gone when the server restarts</td>
+    <td>Gone when the server restarts; written to disk only in the log of failed
+      requests below</td>
+  </tr>
+  <tr>
+    <td>Only when a request to the server fails (for example while it restarts),
+      in the log of its entry point: your IP address, the time, the web address
+      your app asked for (when registering, this includes your new public key), your
+      app's and your phone's system version, and your language setting</td>
+    <td>To find faults and attacks</td>
+    <td>Up to 5 weeks</td>
   </tr>
   <tr>
     <td>Daily totals: accounts registered, deleted and removed for not being used;
@@ -175,9 +185,11 @@ notification previews in the iPhone's Settings.</li>
 <p>The server keeps no names, phone numbers, email addresses or messages, and writes
 no contacts to disk.</p>
 <p>The SecureChat servers' logs record events (a connection, a refusal, an error)
-without IP addresses, account numbers or message content. The server's operating
-system keeps its firewall and administrator-login records, which include IP
-addresses, for 14 days; using the app doesn't add to them.</p>
+without IP addresses, account numbers or message content. Only the entry point in
+front of them logs failed requests, with the IP address, as in the table above. The
+server's operating system keeps its firewall and administrator-login records, which
+include IP addresses; using the app doesn't add to those. All these logs are
+deleted after at most 5 weeks.</p>
 <p>With only a few people using SecureChat, the server's load every 5 minutes shows
 roughly when people are chatting, though not who.</p>
 
@@ -260,7 +272,8 @@ supported.</p>
   <li>To provide the service you asked for: registration, connecting, delivering
   messages and receipts, and deleting your account (performance of a contract).</li>
   <li>To keep the service secure and working: checking the app is genuine, limiting
-  abuse, backups, the daily totals and the server's load, answering your emails, and
+  abuse, the log of failed requests, backups, the daily totals and the server's
+  load, answering your emails, and
   using TestFlight feedback and crash reports to fix problems (our legitimate interest
   in running a safe and reliable service).</li>
 </ul>

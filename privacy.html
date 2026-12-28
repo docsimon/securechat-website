@@ -35,7 +35,7 @@
 <body>
 <main>
 <h1>SecureChat Privacy Policy</h1>
-<p class="updated">Version 1.12 · Effective 26 December 2026 · Describes SecureChat 0.33 and
+<p class="updated">Version 1.13 · Effective 28 December 2026 · Describes SecureChat 0.33 and
   later; pictures from 0.35</p>
 
 <p class="summary">
@@ -314,6 +314,10 @@ analytics, advertising, crash reporting or tracking.</p>
   messages, contacts, keys, settings and the notifications it has waiting or showing.
   A session token already issued expires within 15 minutes. Encrypted backups that still hold
   the record are deleted within 14 days.</li>
+  <li>Rarely, a phone's App Attest key stops working, and the phone can no longer prove
+  that the account is yours. Delete Account then can't delete the record on the server:
+  it stays there, with any push token and codes, until the account has been unused for
+  12 months, and in encrypted backups for up to 14 days after that.</li>
   <li>An account whose app hasn't connected for 12 months is deleted automatically.</li>
   <li>Deleting SecureChat from your phone without Delete Account removes your chats
   and contacts. Its keys in the iPhone's Keychain, with your account number, your own
@@ -328,7 +332,8 @@ analytics, advertising, crash reporting or tracking.</p>
 Regulation or the Swiss Federal Act on Data Protection), you can ask for access to,
 correction, deletion or a copy of your data, restrict or object to how it's used, and
 complain to your data protection authority. As the server keeps nothing that names
-you, we can act only on a record we can find; Delete Account in the app always works.
+you, we can act only on a record we can find. To delete your account, use Delete Account
+in the app.
 Write to <span class="email">securechat.private.messenger at proton.me</span>.</p>
 
 <h2>Changes</h2>

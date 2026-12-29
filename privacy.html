@@ -35,8 +35,8 @@
 <body>
 <main>
 <h1>SecureChat Privacy Policy</h1>
-<p class="updated">Version 1.14 · Effective 28 December 2026 · Describes SecureChat 0.33 and
-  later; pictures from 0.35</p>
+<p class="updated">Version 1.15 · Effective 30 December 2026 · Describes SecureChat 0.36 and
+  later</p>
 
 <p class="summary">
   In short: your messages are end-to-end encrypted, pass through our server only
@@ -57,15 +57,16 @@ here. For any question about this policy or your data, write to
 <ul>
   <li>Your SecureChat contacts: the people you have added inside the app, in person
   or on a video call (see "Adding a contact"). SecureChat never reads your iPhone's
-  Contacts or address book. For each one: their name, their public key, the name,
+  Contacts or address book. For each one: their name, their account number, their public key, the name,
   notes and picture you give them, when they're usually around, how and when you added them and whether
   you have connected yet.</li>
   <li>Your messages, and your own name and the times you're usually around.</li>
   <li>No message waits to be sent later, not even on your phone. One that can't go
   stays in the chat, marked as not delivered, until you send it again while you're both
   there.</li>
-  <li>The text of each message is encrypted on the phone with a key for each contact; the keys and
-  your identity key are in the iPhone's Keychain, on this device only. The database
+  <li>The text of each message is encrypted on the phone with a key for each contact. Those
+  keys, your account number, your name, your times and your settings are encrypted too, with one more key.
+  That key and your identity key are in the iPhone's Keychain, on this device only. The database
   is excluded from iCloud and device backups.</li>
   <li>Reminders, if you turn them on (they're off by default): notifications your
 phone schedules by itself at a contact's times. They are made and shown
@@ -73,14 +74,15 @@ by iOS on this phone; nothing about them goes to our server or through Apple's p
 service. A reminder shows the contact's name and the time, also on the lock screen; you can hide
 notification previews in the iPhone's Settings.</li>
 <li>For each contact, whether they may knock (off by default; see "Knocking"). For
-  those who may, their name and a key that recognises their knock are also in the
-  iPhone's Keychain, where they can be read while the phone is locked, once it has been
-  unlocked after a restart: that is how their name gets into the notification. Who
-  knocked, and when, stays there until you open their chat.</li>
+  those who may, their name and a key that recognises their knock are also in small
+  encrypted files, whose key is in the iPhone's Keychain. The app's notifications can read them while the phone is
+  locked, once it has been unlocked after a restart: that is how their name gets into the notification. Who
+  knocked, and when, stays there until you open their chat. These files are in no backup.</li>
 <li>Whom you last knocked, and when, until you can knock again a few minutes later; it's
   removed then, or the next time you open the app.</li>
-<li>Deleting a chat or a contact deletes its key first, so what's left can never be
-  read again.</li>
+<li>Deleting a chat or a contact also deletes its key and replaces the key that
+  protected it, so what may be left of its messages, notes, times and picture can't be read again. If
+  the last step doesn't work at once, the app says so and tries again whenever it's open.</li>
 </ul>
 
 <h2>What our server keeps</h2>
@@ -314,16 +316,19 @@ analytics, advertising, crash reporting or tracking.</p>
   messages, contacts, keys, settings and the notifications it has waiting or showing.
   A session token already issued expires within 15 minutes. Encrypted backups that still hold
   the record are deleted within 14 days.</li>
-  <li>Rarely, a phone's App Attest key stops working, and the phone can no longer prove
-  that the account is yours. Delete Account then can't delete the record on the server:
+  <li>Rarely, a phone can no longer prove that the account is yours: its App Attest key
+  stops working, the server refuses its proof twice, or your chats can't be opened
+  any more and you choose "Erase and Start Again". The record on the server then can't be deleted at once:
   it stays there, with any push token and codes, until the account has been unused for
-  12 months, and in encrypted backups for up to 14 days after that.</li>
+  12 months, and in encrypted backups for up to 14 days after that. What SecureChat stores
+  on your phone is deleted all the same.</li>
   <li>An account whose app hasn't connected for 12 months is deleted automatically.</li>
   <li>Deleting SecureChat from your phone without Delete Account removes your chats
-  and contacts. Its keys in the iPhone's Keychain, with your account number, your
-  contacts' account numbers, your own
-  name and usual times, the names of the contacts who may knock and who knocked, stay there until SecureChat is installed and opened again,
-  which clears them; Delete Account clears them at once. A new install starts over with a new account. The old account
+  and contacts. Three keys stay in the iPhone's Keychain: your identity key and the two keys that
+  protected what the app stored. No names and no account numbers stay with them. They're cleared when SecureChat is
+  installed and opened again; Delete Account clears them at once. (If you deleted a version before 0.36,
+  your account number, your contacts' account numbers, your name and usual times, the names of the contacts
+  who may knock, and who knocked and when, are still there too, until then.) A new install starts over with a new account. The old account
   record, with any push token and codes, stays on the server until it has been unused
   for 12 months.</li>
 </ul>

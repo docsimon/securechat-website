@@ -35,7 +35,7 @@
 <body>
 <main>
 <h1>SecureChat Privacy Policy</h1>
-<p class="updated">Version 1.15 · Effective 30 December 2026 · Describes SecureChat 0.36 and
+<p class="updated">Version 1.16 · Effective 3 January 2027 · Describes SecureChat 0.38 and
   later</p>
 
 <p class="summary">
@@ -66,7 +66,8 @@ here. For any question about this policy or your data, write to
   there.</li>
   <li>The text of each message is encrypted on the phone with a key for each contact. Those
   keys, your account number, your name, your times and your settings are encrypted too, with one more key.
-  That key and your identity key are in the iPhone's Keychain, on this device only. The database
+  That key and your identity key are in the iPhone's Keychain, on this device only; your identity key
+  leaves it only if you move to a new iPhone (see "Moving to a new iPhone"). The database
   is excluded from iCloud and device backups.</li>
   <li>Reminders, if you turn them on (they're off by default): notifications your
 phone schedules by itself at a contact's times. They are made and shown
@@ -95,7 +96,8 @@ notification previews in the iPhone's Settings.</li>
       not a time)</td>
     <td>To check that each connection comes from a genuine copy of the app on your
       phone; the day, to delete accounts nobody uses</td>
-    <td>Until your account is deleted (see "Deleting your data")</td>
+    <td>Until your account is deleted (see "Deleting your data"). If you move to a new
+      iPhone, its App Attest key replaces the old one.</td>
   </tr>
   <tr>
     <td>Your public identity key, during registration</td>
@@ -133,7 +135,8 @@ notification previews in the iPhone's Settings.</li>
       shows).</td>
     <td>So that a contact you allow can knock: have a notification sent to your phone
       while you're not in the app</td>
-    <td>Until you turn it off, block or delete that contact, or delete your account;
+    <td>Until you turn it off, block or delete that contact, move to a new iPhone (which
+      then sends its own), or delete your account;
       or until your account is deleted after 12 months without connecting. When Apple
       says a token no longer works, we delete it.</td>
   </tr>
@@ -244,7 +247,8 @@ let knock you.</p>
 <p>Contacts are added in person, over Bluetooth or with a QR code, or on a video call
 with a QR code. No server is involved in any of them. What the phones exchange is your
 public key, your account number and the name you chose. The camera is used only to
-read the other person's QR code, and Bluetooth only while its screen is open. Anyone
+read the other person's QR code, or your new iPhone's when you move to it, and Bluetooth
+only while its screen is open. Anyone
 who photographs your QR code learns what it holds, but can't reach you unless you add
 them too.</p>
 <ul>
@@ -269,10 +273,33 @@ them too.</p>
 <p>Sending your QR code any other way (email, another messenger, a photo) is not
 supported.</p>
 
+<h2>Moving to a new iPhone</h2>
+<p>You can move your account and your chats from your old iPhone to a new one. It starts
+only when you ask for it on both, and your old iPhone first asks for Face ID, Touch ID
+or the passcode. SecureChat learns only whether that worked.</p>
+<ul>
+  <li>Your chats, your contacts and their details, your name, times and settings, your
+  account number and your identity key go directly from one iPhone to the other, over the
+  Wi-Fi or Personal Hotspot they share, end-to-end encrypted. They don't pass through our
+  server.</li>
+  <li>The new iPhone shows a QR code for the old one to scan. It holds keys made only for
+  this transfer, and the new iPhone's address in that network.</li>
+  <li>Your old iPhone tells our server that the account now belongs to the new iPhone's
+  App Attest key. The server replaces the key it kept and deletes your push token and
+  knock codes. Encrypted backups still hold the old ones for up to 14 days.</li>
+  <li>Your old iPhone then deletes your identity key and its files for knocks, and no
+  longer connects. Everything else, such as your chats, contacts and name, stays on it until you erase it; the app
+  offers that at the end.</li>
+  <li>If your account doesn't move, the new iPhone erases what it received as soon as it
+  knows that.</li>
+</ul>
+<p>Your contacts aren't told.</p>
+
 <h2>Why we may use this data</h2>
 <ul>
   <li>To provide the service you asked for: registration, connecting, delivering
-  messages and receipts, and deleting your account (performance of a contract).</li>
+  messages and receipts, moving your account to a new iPhone,
+  and deleting your account (performance of a contract).</li>
   <li>To keep the service secure and working: checking the app is genuine, limiting
   abuse, the log of failed requests, backups, the daily totals and the server's
   load, answering your emails, and
